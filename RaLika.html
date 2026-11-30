@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIKA® — ARCHIVE 2026 // SWISS-SEOUL EDITORIAL BRUTALISM</title>
+
+  <!-- Google Fonts: Syne (700, 800), Instrument Serif (Italic), Space Mono, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gallery: '#F7F7F5',
+            ink: '#141414',
+            hairline: '#141414',
+            concrete: '#EAEAE6',
+            cobalt: '#001AFF',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            serif: ['Instrument Serif', 'serif'],
+            mono: ['Space Mono', 'monospace'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          transitionTimingFunction: {
+            'editorial': 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ATURAN DESAIN KETAT (ANTI-AI SLOP):
+       - Tanpa gradien, tanpa bayangan (box-shadow), tanpa border-radius (0px)
+       - Sistem grid struktural 1px solid #141414
+       ========================================================================== */
+    :root {
+      --bg-gallery: #F7F7F5;
+      --text-ink: #141414;
+      --border-hairline: #141414;
+      --surface-concrete: #EAEAE6;
+      --accent-cobalt: #001AFF;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+      box-shadow: none !important;
+    }
+
+    html, body {
+      background-color: var(--bg-gallery);
+      color: var(--text-ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sembunyikan kursor bawaan pada perangkat desktop */
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor input,
+      body.has-custom-cursor [data-cursor] {
+        cursor: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       1. CUSTOM CROSSHAIR CURSOR & BADGE INTERAKTIF
+       ========================================================================== */
+    #editorial-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate3d(-100px, -100px, 0);
+      will-change: transform;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                  background-color 0.15s ease;
+    }
+
+    #editorial-cursor.state-crosshair {
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
+      background: transparent;
+    }
+
+    #editorial-cursor.state-crosshair::before,
+    #editorial-cursor.state-crosshair::after {
+      content: '';
+      position: absolute;
+      background-color: var(--accent-cobalt);
+    }
+
+    #editorial-cursor.state-crosshair::before {
+      width: 100%;
+      height: 1px;
+      top: 50%;
+      left: 0;
+    }
+
+    #editorial-cursor.state-crosshair::after {
+      width: 1px;
+      height: 100%;
+      left: 50%;
+      top: 0;
+    }
+
+    #editorial-cursor.state-label {
+      width: auto;
+      height: 24px;
+      padding: 0 8px;
+      margin-left: 12px;
+      margin-top: 12px;
+      background-color: var(--accent-cobalt);
+      color: #F7F7F5;
+      border: 1px solid var(--border-hairline);
+    }
+
+    #editorial-cursor.state-label::before,
+    #editorial-cursor.state-label::after {
+      display: none;
+    }
+
+    /* ==========================================================================
+       2. KINETIC DUAL-DIRECTION MARQUEE TICKER
+       ========================================================================== */
+    @keyframes tickerLeft {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    @keyframes tickerRight {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+
+    .ticker-track-left {
+      display: flex;
+      width: max-content;
+      animation: tickerLeft 34s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-track-right {
+      display: flex;
+      width: max-content;
+      animation: tickerRight 38s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-row:hover .ticker-track-left,
+    .ticker-row:hover .ticker-track-right {
+      animation-play-state: paused;
+    }
+
+    /* ==========================================================================
+       3. TRANSISI CLIP-PATH PADA KARTU PRODUK EDITORIAL
+       ========================================================================== */
+    .garment-secondary-img {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(1.04);
+      will-change: clip-path, transform;
+    }
+
+    .garment-card:hover .garment-secondary-img {
+      clip-path: inset(0 0 0 0);
+      transform: scale(1);
+    }
+
+    /* ==========================================================================
+       4. HOTSPOT PIN PULSE & ZIG-ZAG STITCH SVG
+       ========================================================================== */
+    @keyframes hotspotExpand {
+      0% { transform: scale(1); opacity: 0.9; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
+    .hotspot-pulse {
+      animation: hotspotExpand 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    @keyframes stitchDash {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .zigzag-path {
+      stroke-dasharray: 240;
+      stroke-dashoffset: 240;
+      animation: stitchDash 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.6s;
+    }
+
+    /* ==========================================================================
+       5. FLOATING SPRING PREVIEW PADA MODE TECHNICAL INDEX
+       ========================================================================== */
+    #index-spring-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 300px;
+      pointer-events: none;
+      z-index: 80;
+      opacity: 0;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--surface-concrete);
+      transition: opacity 0.2s ease;
+      will-change: transform, opacity;
+    }
+
+    #index-spring-preview.is-active {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       6. BLUEMARK SCANNER LASER
+       ========================================================================== */
+    @keyframes mechanicalScan {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(152px); }
+    }
+
+    .scan-laser {
+      animation: mechanicalScan 1.1s cubic-bezier(0.16, 1, 0.3, 1) infinite alternate;
+    }
+
+    /* ==========================================================================
+       7. MODE EDUKASI: UI X-RAY INSPECTOR
+       ========================================================================== */
+    body.ui-xray-active * {
+      outline: 1px dashed rgba(0, 26, 255, 0.42) !important;
+      outline-offset: -1px;
+    }
+
+    body.ui-xray-active [data-xray] {
+      position: relative;
+    }
+
+    body.ui-xray-active [data-xray]::before {
+      content: attr(data-xray);
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-color: var(--accent-cobalt);
+      color: #F7F7F5;
+      font-family: 'Space Mono', monospace;
+      font-size: 9px;
+      line-height: 1.25;
+      padding: 2px 6px;
+      z-index: 65;
+      pointer-events: none;
+      letter-spacing: 0.04em;
+      border-right: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Minimalist Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-gallery);
+      border-left: 1px solid var(--border-hairline);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--text-ink);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-cobalt);
+    }
+  </style>
+</head>
+<body class="bg-gallery text-ink selection:bg-cobalt selection:text-gallery">
+
+  <!-- ========================================================================
+       1. MINIMALIST PRELOADER (000% - 100% TIRAI VERTIKAL)
+       ======================================================================== -->
+  <div id="mechanical-preloader" class="fixed inset-0 z-[10000] bg-ink text-gallery flex flex-col justify-between p-6 md:p-10 border-b border-hairline transition-transform duration-700 ease-editorial">
+    <div class="flex justify-between items-start font-mono text-[11px] tracking-widest uppercase">
+      <div>LIKA // ARCHIVE 2026</div>
+      <div class="text-cobalt font-bold">[SWISS-SEOUL EDITORIAL SYSTEM]</div>
+    </div>
+
+    <div>
+      <div class="font-serif italic text-2xl sm:text-4xl text-concrete mb-2">
+        Architectural Streetwear &amp; Precision Objects —
+      </div>
+      <div class="font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-[-0.04em] uppercase leading-none">
+        LIKA® 2026
+      </div>
+    </div>
+
+    <div>
+      <div class="flex justify-between items-end font-mono text-xs mb-3">
+        <span class="uppercase tracking-wider text-concrete">MEMUAT STRUKTUR GRID 1PX &amp; KATALOG ARSIP...</span>
+        <span id="preloader-counter" class="text-3xl sm:text-5xl font-bold tracking-tight">000%</span>
+      </div>
+      <div class="w-full h-[2px] bg-neutral-800">
+        <div id="preloader-fill" class="h-full bg-cobalt w-0"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CUSTOM CROSSHAIR CURSOR & FLOATING INDEX PREVIEW
+       ======================================================================== -->
+  <div id="editorial-cursor" class="state-crosshair hidden md:flex" aria-hidden="true">
+    <span id="cursor-text" class="font-mono text-[10px] font-bold tracking-widest uppercase hidden"></span>
+  </div>
+
+  <div id="index-spring-preview" aria-hidden="true">
+    <img id="spring-preview-img" src="" alt="Pratinjau Arsip LIKA" class="w-full h-full object-cover" />
+    <div class="absolute bottom-0 inset-x-0 bg-gallery border-t border-hairline px-2.5 py-1.5 font-mono text-[10px] flex justify-between items-center">
+      <span id="spring-preview-sku" class="font-bold">LK-26-JKT01</span>
+      <span class="text-cobalt font-bold">[PREVIEW]</span>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Non-Blokir -->
+  <div id="toast-bar" class="fixed bottom-4 right-4 z-[9500] flex flex-col gap-1.5 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       2. STICKY ARCHITECTURAL HEADER & TELEMETRY BAR
+       ======================================================================== -->
+  <header data-xray="HEADER: STICKY 1PX GRID // FONT: SPACE MONO & SYNE 800" class="sticky top-0 z-50 bg-gallery border-b border-hairline">
+    <!-- Telemetry Strip: Koordinat Kursor X/Y & Jam Real-Time -->
+    <div class="grid grid-cols-2 lg:grid-cols-12 border-b border-hairline font-mono text-[10px] sm:text-[11px] uppercase tracking-wider bg-concrete">
+      <div class="col-span-1 lg:col-span-4 px-4 py-1.5 border-r border-hairline flex items-center gap-2 truncate">
+        <span class="w-1.5 h-1.5 bg-cobalt inline-block shrink-0"></span>
+        <span id="header-cursor-coords">CURSOR X: 0000 / Y: 0000</span>
+      </div>
+      <div class="hidden lg:flex lg:col-span-5 px-4 py-1.5 border-r border-hairline items-center justify-center">
+        <span>LIKA ARCHIVE COLLECTION 2026 // UNISEX A1–A3</span>
+      </div>
+      <div class="col-span-1 lg:col-span-3 px-4 py-1.5 flex items-center justify-end gap-3">
+        <span id="live-realtime-clock" class="font-bold text-ink">WIB 00:00:00</span>
+      </div>
+    </div>
+
+    <!-- Primary Header Navigation Row -->
+    <div class="flex flex-wrap lg:flex-nowrap items-stretch justify-between">
+      <!-- Brand Wordmark: LIKA -->
+      <a href="#" data-cursor="INDEX" class="px-5 sm:px-7 py-3.5 border-r border-hairline flex items-center gap-2 hover:bg-concrete transition-colors">
+        <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.05em] uppercase">
+          LIKA®
+        </span>
+      </a>
+
+      <!-- Category Navigation (Desktop) -->
+      <nav id="header-category-nav" class="hidden xl:flex items-stretch border-r border-hairline font-mono text-xs uppercase">
+        <button data-filter="ALL" data-cursor="FILTER" class="hdr-filter-btn px-4 border-r border-hairline bg-cobalt text-gallery font-bold transition-colors">
+          [ALL]
+        </button>
+        <button data-filter="OUTERWEAR" data-cursor="FILTER" class="hdr-filter-btn px-4 border-r border-hairline hover:bg-concrete transition-colors">
+          [OUTERWEAR]
+        </button>
+        <button data-filter="BAGS" data-cursor="FILTER" class="hdr-filter-btn px-4 border-r border-hairline hover:bg-concrete transition-colors">
+          [BAGS]
+        </button>
+        <button data-filter="TOPS" data-cursor="FILTER" class="hdr-filter-btn px-4 border-r border-hairline hover:bg-concrete transition-colors">
+          [TOPS]
+        </button>
+        <button data-filter="BOTTOMS" data-cursor="FILTER" class="hdr-filter-btn px-4 hover:bg-concrete transition-colors">
+          [BOTTOMS]
+        </button>
+      </nav>
+
+      <!-- Utility Controls: Currency Switcher, UI X-Ray, Download HTML, Bag Drawer -->
+      <div class="flex flex-wrap sm:flex-nowrap items-stretch ml-auto font-mono text-[10px] sm:text-xs uppercase">
+        <button id="currency-toggle-btn" data-cursor="CURRENCY" class="px-3 sm:px-4 py-3.5 border-l border-hairline hover:bg-concrete transition-colors font-bold">
+          [IDR / KRW]
+        </button>
+
+        <button id="xray-inspector-btn" data-cursor="INSPECT" class="px-3 sm:px-4 py-3.5 border-l border-hairline hover:bg-concrete transition-colors font-bold flex items-center gap-1.5">
+          <span id="xray-indicator" class="w-2 h-2 border border-hairline bg-transparent inline-block"></span>
+          <span>[UI X-RAY]</span>
+        </button>
+
+        <button id="download-html-btn" data-cursor="SAVE" class="px-3 sm:px-4 py-3.5 border-l border-hairline bg-concrete hover:bg-cobalt hover:text-gallery transition-colors font-bold">
+          [DOWNLOAD .HTML]
+        </button>
+
+        <button id="open-bag-btn" data-cursor="BAG" class="px-4 sm:px-5 py-3.5 border-l border-hairline bg-ink text-gallery hover:bg-cobalt transition-colors font-bold">
+          [BAG (<span id="header-bag-count">1</span>)]
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       3. EDITORIAL HERO LOOKBOOK DENGAN INTERACTIVE HOTSPOTS
+       ======================================================================== -->
+  <section data-xray="HERO: 12-COL SPLIT // FONTS: SYNE 800 & INSTRUMENT SERIF ITALIC" class="border-b border-hairline">
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Editorial Manifesto Column (6 cols) -->
+      <div class="lg:col-span-6 p-6 sm:p-10 xl:p-14 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between bg-gallery">
+        <div>
+          <div class="flex items-center justify-between border-b border-hairline pb-3 mb-8 font-mono text-[11px] uppercase">
+            <span>LIKA ARCHIVE // ISSUE NO. 026</span>
+            <span class="text-cobalt font-bold">JAKARTA — SEOUL</span>
+          </div>
+
+          <h1 class="mb-8">
+            <span data-xray="FONT: SYNE 800 (-0.04EM)" class="block font-display font-extrabold text-5xl sm:text-7xl xl:text-[82px] tracking-[-0.04em] uppercase leading-[0.9]">
+              STRUCTURAL
+            </span>
+            <span data-xray="FONT: INSTRUMENT SERIF ITALIC" class="block font-serif italic font-normal text-5xl sm:text-7xl xl:text-[86px] tracking-[-0.01em] leading-[0.95] text-ink mt-1">
+              Form &amp; Proportion
+            </span>
+          </h1>
+
+          <!-- Signature Zig-Zag Cobalt Stitch SVG -->
+          <div class="mb-8 flex items-center gap-4">
+            <svg width="132" height="18" viewBox="0 0 132 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="zigzag-path" d="M2 15L14 3L26 15L38 3L50 15L62 3L74 15L86 3L98 15L110 3L122 15L130 7" stroke="#001AFF" stroke-width="2" stroke-linecap="square"/>
+            </svg>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-cobalt font-bold">
+              LIKA SIGNATURE COBALT STITCH
+            </span>
+          </div>
+
+          <p class="font-sans text-sm sm:text-base text-neutral-800 leading-relaxed max-w-lg mb-10">
+            Eksplorasi siluet streetwear kontemporer dari <strong>LIKA</strong>. Memadukan jaket teknis tahan air, tas selempang nilon balistik modular, dan potongan celana berlipat dalam standar ukuran unisex <span class="font-mono text-xs font-bold bg-concrete px-1.5 py-0.5 border border-hairline">A1 / A2 / A3</span>.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#archive-catalog" data-cursor="EXPLORE" class="px-6 py-3.5 bg-ink text-gallery hover:bg-cobalt border border-hairline font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+              JELAJAHI KATALOG 2026 ↓
+            </a>
+            <a href="#bluemark-lab" data-cursor="VERIFY" class="px-5 py-3.5 bg-gallery hover:bg-concrete border border-hairline font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+              LIKA BLUEMARK LAB
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Spec Telemetry Matrix -->
+        <div class="mt-12 pt-5 border-t border-hairline grid grid-cols-3 font-mono text-[11px]">
+          <div class="pr-3 border-r border-hairline">
+            <span class="text-neutral-500 block">SILUET UTAMA</span>
+            <span class="font-bold">BOXY &amp; WIDE-LEG</span>
+          </div>
+          <div class="px-3 border-r border-hairline">
+            <span class="text-neutral-500 block">SISTEM UKURAN</span>
+            <span class="font-bold text-cobalt">A1 — A2 — A3</span>
+          </div>
+          <div class="pl-3">
+            <span class="text-neutral-500 block">HOTSPOT LOOKBOOK</span>
+            <span class="font-bold">03 PIN AKTIF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Lookbook Stage dengan 3 Pin Interaktif (6 cols) -->
+      <div data-xray="LOOKBOOK: INTERACTIVE HOTSPOT PINS (+01, +02, +03)" class="lg:col-span-6 relative bg-concrete min-h-[540px] sm:min-h-[680px] overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1400&q=85"
+          alt="LIKA 2026 Editorial Streetwear Lookbook"
+          class="w-full h-full object-cover object-center"
+          onerror="handleImageFallback(this, 'LIKA-LOOKBOOK-01')"
+        />
+
+        <!-- Top Lookbook Caption -->
+        <div class="absolute top-4 left-4 right-4 flex justify-between items-center pointer-events-none">
+          <span class="bg-gallery border border-hairline px-3 py-1 font-mono text-[10px] font-bold uppercase">
+            PLATE 01 // LIKA STUDIO ARCHIVE
+          </span>
+          <span class="bg-cobalt text-gallery border border-hairline px-2.5 py-1 font-mono text-[10px] font-bold uppercase">
+            KLIK PIN [+01–+03]
+          </span>
+        </div>
+
+        <!-- HOTSPOT +01: Jaket Putih (LK-26-JKT01) -->
+        <div class="lookbook-pin absolute top-[28%] left-[46%] z-20" data-sku="LK-26-JKT01">
+          <button data-cursor="INSPECT" class="pin-trigger relative px-2.5 h-8 bg-cobalt text-gallery border border-hairline font-mono text-xs font-bold flex items-center justify-center">
+            <span class="hotspot-pulse absolute inset-0 border border-cobalt bg-cobalt/30 pointer-events-none"></span>
+            <span class="relative z-10">+01</span>
+          </button>
+          <div class="pin-card hidden sm:block absolute left-12 top-0 w-64 bg-gallery border border-hairline p-3 opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="flex justify-between items-center font-mono text-[10px] text-cobalt font-bold border-b border-hairline pb-1 mb-1.5">
+              <span>LK-26-JKT01</span>
+              <span>OUTERWEAR</span>
+            </div>
+            <div class="font-display font-bold text-xs uppercase">LIKA Sculpted White Jacket</div>
+            <div class="font-sans text-[11px] text-neutral-700 mt-1">Jaket teknis berpotongan boxy oversized warna putih tulang berkerah tinggi.</div>
+            <div class="font-mono text-[10px] font-bold underline mt-2">KLIK PIN UNTUK DETAIL →</div>
+          </div>
+        </div>
+
+        <!-- HOTSPOT +02: Tas Hitam (LK-26-BAG02) -->
+        <div class="lookbook-pin absolute top-[49%] left-[32%] z-20" data-sku="LK-26-BAG02">
+          <button data-cursor="INSPECT" class="pin-trigger relative px-2.5 h-8 bg-cobalt text-gallery border border-hairline font-mono text-xs font-bold flex items-center justify-center">
+            <span class="hotspot-pulse absolute inset-0 border border-cobalt bg-cobalt/30 pointer-events-none"></span>
+            <span class="relative z-10">+02</span>
+          </button>
+          <div class="pin-card hidden sm:block absolute left-12 top-0 w-64 bg-gallery border border-hairline p-3 opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="flex justify-between items-center font-mono text-[10px] text-cobalt font-bold border-b border-hairline pb-1 mb-1.5">
+              <span>LK-26-BAG02</span>
+              <span>BAGS</span>
+            </div>
+            <div class="font-display font-bold text-xs uppercase">LIKA Modular Black Crossbody Bag</div>
+            <div class="font-sans text-[11px] text-neutral-700 mt-1">Tas selempang modular hitam pekat berbahan nilon balistik 1680D tahan air.</div>
+            <div class="font-mono text-[10px] font-bold underline mt-2">KLIK PIN UNTUK DETAIL →</div>
+          </div>
+        </div>
+
+        <!-- HOTSPOT +03: Celana Kargo Wide-Leg (LK-26-PNT04) -->
+        <div class="lookbook-pin absolute top-[68%] left-[52%] z-20" data-sku="LK-26-PNT04">
+          <button data-cursor="INSPECT" class="pin-trigger relative px-2.5 h-8 bg-cobalt text-gallery border border-hairline font-mono text-xs font-bold flex items-center justify-center">
+            <span class="hotspot-pulse absolute inset-0 border border-cobalt bg-cobalt/30 pointer-events-none"></span>
+            <span class="relative z-10">+03</span>
+          </button>
+          <div class="pin-card hidden sm:block absolute right-12 top-0 w-64 bg-gallery border border-hairline p-3 opacity-0 pointer-events-none transition-opacity duration-200">
+            <div class="flex justify-between items-center font-mono text-[10px] text-cobalt font-bold border-b border-hairline pb-1 mb-1.5">
+              <span>LK-26-PNT04</span>
+              <span>BOTTOMS</span>
+            </div>
+            <div class="font-display font-bold text-xs uppercase">LIKA Wide Pleated Cargo Trousers</div>
+            <div class="font-sans text-[11px] text-neutral-700 mt-1">Celana panjang berpotongan lebar dengan lipatan depan ganda &amp; saku kargo 3D.</div>
+            <div class="font-mono text-[10px] font-bold underline mt-2">KLIK PIN UNTUK DETAIL →</div>
+          </div>
+        </div>
+
+        <!-- Bottom Editorial Caption -->
+        <div class="absolute bottom-0 inset-x-0 bg-gallery border-t border-hairline px-4 py-2.5 flex justify-between items-center font-mono text-[11px]">
+          <span>FIG. 01 — <em class="font-serif italic text-base">LIKA Architectural Streetwear</em></span>
+          <span class="text-cobalt font-bold">ARCHIVE 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. KINETIC DUAL-DIRECTION TICKER
+       ======================================================================== -->
+  <section data-xray="MARQUEE: CSS TRANSLATE3D // SYNE & INSTRUMENT SERIF" class="border-b border-hairline bg-gallery overflow-hidden select-none">
+    <div class="ticker-row border-b border-hairline py-3">
+      <div class="ticker-track-left items-baseline">
+        <div class="flex items-baseline gap-8 pr-8">
+          <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.04em] uppercase">LIKA® ARCHIVE 2026</span>
+          <span class="font-serif italic text-2xl sm:text-3xl text-cobalt">Structural Streetwear</span>
+          <span class="font-mono text-xs">[LK-26]</span>
+          <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.04em] uppercase">PRECISION GARMENTS &amp; OBJECTS</span>
+          <span class="font-serif italic text-2xl sm:text-3xl">Unisex A1–A3 Sizing</span>
+          <span class="font-mono text-xs text-cobalt">●</span>
+        </div>
+        <div class="flex items-baseline gap-8 pr-8" aria-hidden="true">
+          <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.04em] uppercase">LIKA® ARCHIVE 2026</span>
+          <span class="font-serif italic text-2xl sm:text-3xl text-cobalt">Structural Streetwear</span>
+          <span class="font-mono text-xs">[LK-26]</span>
+          <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.04em] uppercase">PRECISION GARMENTS &amp; OBJECTS</span>
+          <span class="font-serif italic text-2xl sm:text-3xl">Unisex A1–A3 Sizing</span>
+          <span class="font-mono text-xs text-cobalt">●</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker-row py-2.5 bg-concrete">
+      <div class="ticker-track-right items-center font-mono text-xs uppercase tracking-widest">
+        <div class="flex items-center gap-8 pr-8">
+          <span>LIKA BLUEMARK AUTHENTICITY SYSTEM</span>
+          <span class="text-cobalt font-bold">//</span>
+          <span class="font-serif italic normal-case text-lg">Swiss-Seoul Editorial Brutalism</span>
+          <span class="text-cobalt font-bold">//</span>
+          <span>1PX ARCHITECTURAL GRID SYSTEM</span>
+          <span class="text-cobalt font-bold">//</span>
+          <span>COBALT BLUE SIGNATURE STITCH</span>
+          <span class="text-cobalt font-bold">//</span>
+        </div>
+        <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+          <span>LIKA BLUEMARK AUTHENTICITY SYSTEM</span>
+          <span class="text-cobalt font-bold">//</span>
+          <span class="font-serif italic normal-case text-lg">Swiss-Seoul Editorial Brutalism</span>
+          <span class="text-cobalt font-bold">//</span>
+          <span>1PX ARCHITECTURAL GRID SYSTEM</span>
+          <span class="text-cobalt font-bold">//</span>
+          <span>COBALT BLUE SIGNATURE STITCH</span>
+          <span class="text-cobalt font-bold">//</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. KATALOG DUAL-VIEW SWITCHER (EDITORIAL GRID vs TECHNICAL INDEX)
+       ======================================================================== -->
+  <section id="archive-catalog" data-xray="CATALOG: DUAL-VIEW SWITCHER (GRID + SPRING INDEX)" class="border-b border-hairline">
+    <!-- Header Katalog & Tombol Pengalih Tampilan -->
+    <div class="p-6 sm:p-8 border-b border-hairline bg-gallery flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <div class="font-mono text-[11px] text-cobalt font-bold uppercase tracking-widest mb-2">
+          [01 // KATALOG KOLEKSI LIKA 2026]
+        </div>
+        <h2 class="leading-none">
+          <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.04em] uppercase">ARSIP PRODUK</span>
+          <span class="font-serif italic text-3xl sm:text-5xl ml-2">Garments &amp; Objects</span>
+        </h2>
+      </div>
+
+      <!-- View Mode Buttons -->
+      <div class="flex flex-wrap items-center gap-2 font-mono text-xs uppercase">
+        <span class="text-neutral-500 mr-1">MODE TAMPILAN:</span>
+        <button id="mode-grid-btn" data-cursor="GRID" class="px-4 py-2.5 border border-hairline bg-ink text-gallery font-bold transition-colors">
+          [01] EDITORIAL GRID
+        </button>
+        <button id="mode-index-btn" data-cursor="INDEX" class="px-4 py-2.5 border border-hairline bg-gallery text-ink hover:bg-concrete font-bold transition-colors">
+          [02] TECHNICAL INDEX
+        </button>
+      </div>
+    </div>
+
+    <!-- Bar Filter Kategori & Pencarian Langsung -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-hairline bg-concrete font-mono text-xs uppercase">
+      <div class="lg:col-span-8 flex flex-wrap border-b lg:border-b-0 lg:border-r border-hairline">
+        <button data-filter="ALL" class="sub-filter-btn px-4 py-3 border-r border-hairline bg-cobalt text-gallery font-bold">
+          [ALL (06)]
+        </button>
+        <button data-filter="OUTERWEAR" class="sub-filter-btn px-4 py-3 border-r border-hairline hover:bg-gallery">
+          [OUTERWEAR]
+        </button>
+        <button data-filter="BAGS" class="sub-filter-btn px-4 py-3 border-r border-hairline hover:bg-gallery">
+          [BAGS]
+        </button>
+        <button data-filter="TOPS" class="sub-filter-btn px-4 py-3 border-r border-hairline hover:bg-gallery">
+          [TOPS]
+        </button>
+        <button data-filter="BOTTOMS" class="sub-filter-btn px-4 py-3 border-r border-hairline hover:bg-gallery">
+          [BOTTOMS]
+        </button>
+      </div>
+
+      <!-- Live Search Input -->
+      <div class="lg:col-span-4 flex items-stretch bg-gallery">
+        <span class="px-3 py-3 border-r border-hairline text-neutral-500 flex items-center">CARI:</span>
+        <input
+          id="catalog-search-input"
+          type="text"
+          placeholder="KETIK NAMA / SKU (MIS. JACKET, BAG)..."
+          class="w-full px-3 py-3 bg-gallery font-mono text-xs uppercase focus:outline-none"
+        />
+      </div>
+    </div>
+
+    <!-- MODE [01]: EDITORIAL GRID (3-KOLOM 1PX SOLID #141414) -->
+    <div id="editorial-grid-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 bg-hairline gap-[1px]">
+      <!-- Dirender lewat JavaScript -->
+    </div>
+
+    <!-- MODE [02]: TECHNICAL INDEX BRUTALIST TABLE -->
+    <div id="technical-index-container" class="hidden bg-gallery">
+      <div class="hidden md:grid grid-cols-12 border-b border-hairline bg-concrete font-mono text-[11px] font-bold uppercase">
+        <div class="col-span-1 px-4 py-3 border-r border-hairline">NO</div>
+        <div class="col-span-2 px-4 py-3 border-r border-hairline">SKU</div>
+        <div class="col-span-4 px-4 py-3 border-r border-hairline">NAMA PRODUK</div>
+        <div class="col-span-2 px-4 py-3 border-r border-hairline">KATEGORI</div>
+        <div class="col-span-1 px-4 py-3 border-r border-hairline">UKURAN</div>
+        <div class="col-span-2 px-4 py-3 text-right">HARGA</div>
+      </div>
+      <div id="technical-index-rows" class="divide-y divide-hairline">
+        <!-- Dirender lewat JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       7. LIKA BLUEMARK AUTHENTICATOR & 3D TILT WOVEN LABEL
+       ======================================================================== -->
+  <section id="bluemark-lab" data-xray="AUTHENTICATOR: 3D TILT LABEL & SCAN SIMULATOR" class="border-b border-hairline bg-gallery">
+    <div class="grid grid-cols-1 lg:grid-cols-12">
+      <!-- Kiri: Kartu Label Tenun Biru Kobalt LIKA dengan Efek 3D Tilt -->
+      <div id="hangtag-stage" class="lg:col-span-5 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-hairline bg-concrete flex flex-col items-center justify-center min-h-[440px] relative select-none">
+        <div class="absolute top-4 left-4 font-mono text-[10px] uppercase tracking-wider">
+          FIG. 02 // LIKA WOVEN BLUEMARK TAG
+        </div>
+        <div class="absolute bottom-4 right-4 font-mono text-[10px] text-cobalt font-bold uppercase">
+          [GERAKKAN KURSOR UNTUK MIRINGKAN LABEL 3D]
+        </div>
+
+        <div id="woven-blue-label" class="w-56 sm:w-64 bg-cobalt text-gallery border border-hairline p-6 transition-transform duration-150 ease-out" style="transform-style: preserve-3d;">
+          <!-- Lubang Gantungan -->
+          <div class="w-4 h-4 bg-concrete border border-hairline mx-auto mb-6"></div>
+
+          <div class="flex justify-between font-mono text-[10px] tracking-widest mb-3 opacity-90">
+            <span>/\/\/\/\/\/\</span>
+            <span>BLUEMARK</span>
+          </div>
+
+          <div class="border-t border-b border-gallery/40 py-4 my-2 text-center">
+            <div class="font-display font-extrabold text-3xl tracking-[-0.05em] uppercase">
+              LIKA®
+            </div>
+            <div class="font-serif italic text-lg mt-0.5">
+              Authentic Archive Specimen
+            </div>
+          </div>
+
+          <div class="font-mono text-[10px] space-y-1 mt-4 uppercase">
+            <div class="flex justify-between">
+              <span>EDISI:</span>
+              <span class="font-bold">LIKA-2026</span>
+            </div>
+            <div class="flex justify-between">
+              <span>KODE UJI:</span>
+              <span class="font-bold">LK-2609-BLUE</span>
+            </div>
+            <div class="flex justify-between">
+              <span>STATUS:</span>
+              <span class="font-bold">TERVERIFIKASI</span>
+            </div>
+          </div>
+
+          <div class="text-center font-mono text-[10px] tracking-widest mt-4 opacity-90">
+            \/\/\/\/\/\/\/\/\/\/
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Terminal Verifikasi Kode Serial LIKA -->
+      <div class="lg:col-span-7 p-6 sm:p-12 flex flex-col justify-between">
+        <div>
+          <div class="font-mono text-[11px] text-cobalt font-bold uppercase tracking-widest mb-3">
+            [02 // SISTEM AUTENTIKASI LIKA BLUEMARK]
+          </div>
+          <h2 class="mb-4 leading-none">
+            <span class="font-display font-extrabold text-3xl sm:text-5xl tracking-[-0.04em] uppercase">VERIFIKASI</span>
+            <span class="font-serif italic text-3xl sm:text-5xl ml-2">Keaslian Produk</span>
+          </h2>
+          <p class="font-sans text-sm text-neutral-700 leading-relaxed max-w-xl mb-8">
+            Setiap produk resmi <strong>LIKA®</strong> dilengkapi dengan tag tenun biru kobalt berisi kode seri unik. Masukkan kode pada tag produk Anda untuk memverifikasi keaslian dan spesifikasi arsipnya.
+          </p>
+
+          <div class="border border-hairline bg-concrete p-5 sm:p-6 relative overflow-hidden">
+            <div id="bluemark-scan-line" class="hidden scan-laser absolute top-0 left-0 right-0 h-[2px] bg-cobalt z-20 pointer-events-none"></div>
+
+            <form id="bluemark-verify-form" class="space-y-4">
+              <div class="flex flex-wrap justify-between items-center gap-2 font-mono text-xs">
+                <label for="serial-input" class="font-bold uppercase">INPUT KODE SERIAL LIKA</label>
+                <button type="button" id="sample-serial-btn" data-cursor="FILL" class="text-cobalt font-bold underline underline-offset-4 hover:text-ink">
+                  [GUNAKAN KODE CONTOH: LK-2609-BLUE]
+                </button>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-0 border border-hairline bg-gallery">
+                <input
+                  id="serial-input"
+                  type="text"
+                  placeholder="MASUKKAN KODE (CONTOH: LK-2609-BLUE)"
+                  class="flex-1 px-4 py-3.5 bg-gallery font-mono text-xs sm:text-sm uppercase tracking-widest focus:outline-none"
+                />
+                <button type="submit" data-cursor="SCAN" class="px-6 py-3.5 bg-ink text-gallery hover:bg-cobalt border-t sm:border-t-0 sm:border-l border-hairline font-mono text-xs font-bold uppercase tracking-wider transition-colors">
+                  PINDAI KODE →
+                </button>
+              </div>
+            </form>
+
+            <div id="serial-output-box" class="hidden mt-5 border border-hairline bg-gallery p-4 font-mono text-xs">
+              <!-- Output status verifikasi -->
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-hairline flex flex-wrap justify-between items-center gap-4 font-mono text-[11px] text-neutral-600">
+          <span>PROTOKOL LEDGER: LIKA-ARCHIVE-2026</span>
+          <span>PERLINDUNGAN KEASLIAN AKTIF</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       ARCHITECTURAL FOOTER
+       ======================================================================== -->
+  <footer class="bg-ink text-gallery font-mono text-xs">
+    <div class="grid grid-cols-1 md:grid-cols-12 border-b border-neutral-800">
+      <div class="md:col-span-5 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-neutral-800">
+        <div class="font-display font-extrabold text-3xl tracking-[-0.05em] uppercase mb-3">
+          LIKA®
+        </div>
+        <p class="font-sans text-xs text-neutral-400 leading-relaxed max-w-sm">
+          Studi desain antarmuka e-commerce streetwear dengan pendekatan Swiss/Seoul Editorial Brutalism, garis struktural 1px solid, dan tipografi kontras tinggi.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 p-6 sm:p-8 border-b md:border-b-0 md:border-r border-neutral-800 space-y-1.5 text-[11px]">
+        <div class="text-cobalt font-bold uppercase mb-2">SPESIFIKASI TIPOGRAFI</div>
+        <div>DISPLAY: SYNE 700 / 800 (-0.04EM)</div>
+        <div>EDITORIAL: INSTRUMENT SERIF ITALIC</div>
+        <div>TEKNIS: SPACE MONO 400 / 700</div>
+        <div>DESKRIPSI: PLUS JAKARTA SANS</div>
+      </div>
+
+      <div class="md:col-span-3 p-6 sm:p-8 space-y-1.5 text-[11px]">
+        <div class="text-cobalt font-bold uppercase mb-2">TELEMETRI KURSOR</div>
+        <div id="footer-cursor-coords" class="text-base font-bold text-gallery">X: 0000 / Y: 0000</div>
+        <div class="text-neutral-400">ATURAN: 0PX RADIUS / NO SHADOW</div>
+      </div>
+    </div>
+
+    <div class="px-6 sm:px-8 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-neutral-400">
+      <div>© 2026 LIKA® ARCHIVE — BAHAN PEMBELAJARAN UI/UX</div>
+      <div class="font-serif italic text-base text-gallery">Structural Form &amp; Proportion</div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       6. MODAL DETAIL PRODUK (DESKRIPSI BAHASA INDONESIA AKURAT & UKURAN CM)
+       ======================================================================== -->
+  <div id="spec-modal" class="fixed inset-0 z-[8000] hidden items-center justify-center bg-ink/80 p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-gallery border border-hairline w-full max-w-4xl my-auto">
+      <div class="flex justify-between items-center px-5 py-3 border-b border-hairline bg-concrete font-mono text-xs">
+        <div>
+          <span id="modal-sku" class="text-cobalt font-bold">LK-26-JKT01</span>
+          <span class="ml-2">// LEMBAR SPESIFIKASI PRODUK LIKA</span>
+        </div>
+        <button id="close-spec-modal" data-cursor="CLOSE" class="px-3 py-1 border border-hairline bg-gallery hover:bg-ink hover:text-gallery font-bold uppercase">
+          [TUTUP ✕]
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Kolom Foto Produk -->
+        <div class="md:col-span-6 border-b md:border-b-0 md:border-r border-hairline bg-concrete flex flex-col">
+          <div class="aspect-[4/5] w-full overflow-hidden bg-gallery relative">
+            <img id="modal-garment-img" src="" alt="Detail Produk LIKA" class="w-full h-full object-cover" />
+            <div id="modal-angle-tag" class="absolute top-3 left-3 bg-gallery border border-hairline px-2.5 py-1 font-mono text-[10px] font-bold uppercase">
+              FOTO 01 // TAMPILAN UTAMA
+            </div>
+          </div>
+          <div class="grid grid-cols-2 border-t border-hairline font-mono text-xs">
+            <button id="modal-angle-1" data-cursor="VIEW 01" class="py-3 border-r border-hairline bg-ink text-gallery font-bold uppercase">
+              [01. TAMPILAN UTAMA]
+            </button>
+            <button id="modal-angle-2" data-cursor="VIEW 02" class="py-3 bg-gallery text-ink hover:bg-concrete font-bold uppercase">
+              [02. DETAIL PRODUK]
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Spesifikasi & Panduan Ukuran -->
+        <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div id="modal-category" class="font-mono text-xs text-cobalt font-bold uppercase mb-1">
+              OUTERWEAR
+            </div>
+            <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl tracking-[-0.03em] uppercase leading-tight mb-2">
+              Nama Produk
+            </h3>
+            <div id="modal-price" class="font-mono text-lg font-bold mb-5 pb-4 border-b border-hairline">
+              Rp 3.450.000
+            </div>
+
+            <!-- Deskripsi Bahasa Indonesia yang Akurat -->
+            <p id="modal-notes" class="font-sans text-sm text-neutral-800 leading-relaxed mb-5">
+              Deskripsi lengkap produk.
+            </p>
+
+            <!-- Komposisi Material -->
+            <div class="border border-hairline bg-concrete p-3 font-sans text-xs mb-6">
+              <span class="font-mono text-neutral-600 block text-[10px] uppercase mb-0.5">KOMPOSISI BAHAN &amp; MATERIAL</span>
+              <span id="modal-fabric" class="font-semibold text-ink">100% Nilon Ripstop Tahan Air</span>
+            </div>
+
+            <!-- Panduan Ukuran Unisex LIKA (A1, A2, A3 dalam cm) -->
+            <div class="mb-6">
+              <div class="flex justify-between items-center font-mono text-xs mb-2">
+                <span class="font-bold uppercase">PANDUAN UKURAN UNISEX (CM)</span>
+                <span class="text-cobalt font-bold">PILIH UKURAN</span>
+              </div>
+
+              <div class="border border-hairline font-mono text-[11px]">
+                <div class="grid grid-cols-5 bg-concrete border-b border-hairline font-bold text-center py-2">
+                  <div>SIZE</div>
+                  <div>BAHU</div>
+                  <div>DADA</div>
+                  <div>LENGAN</div>
+                  <div>PANJANG</div>
+                </div>
+                <div id="modal-size-rows" class="divide-y divide-hairline">
+                  <!-- Baris ukuran A1, A2, A3 -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button id="modal-add-bag-btn" data-cursor="+01 ITEM" class="w-full py-4 bg-ink text-gallery hover:bg-cobalt border border-hairline font-mono text-xs font-bold uppercase tracking-widest transition-colors">
+            ADD TO BAG — UKURAN [<span id="modal-selected-size-label">A2</span>] →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       8. SLIDE-OVER SHOPPING BAG DRAWER
+       ======================================================================== -->
+  <div id="bag-drawer-overlay" class="fixed inset-0 z-[8500] hidden bg-ink/70">
+    <aside id="bag-drawer-panel" class="fixed top-0 right-0 h-full w-full max-w-md bg-gallery border-l border-hairline flex flex-col justify-between transform translate-x-full transition-transform duration-500 ease-editorial">
+      <div class="px-5 py-4 border-b border-hairline bg-concrete flex justify-between items-center font-mono text-xs">
+        <div class="font-bold uppercase">
+          LIKA SHOPPING BAG (<span id="drawer-item-count">1</span>)
+        </div>
+        <button id="close-bag-btn" data-cursor="CLOSE" class="px-3 py-1 border border-hairline bg-gallery hover:bg-ink hover:text-gallery font-bold uppercase">
+          [TUTUP ✕]
+        </button>
+      </div>
+
+      <div id="bag-items-list" class="flex-1 overflow-y-auto divide-y divide-hairline">
+        <!-- Item keranjang dirender lewat JS -->
+      </div>
+
+      <div class="p-5 border-t border-hairline bg-concrete font-mono">
+        <div class="flex justify-between items-center text-xs mb-2">
+          <span class="text-neutral-600">PENGIRIMAN</span>
+          <span class="font-bold">LIKA EXPRESS COURIER</span>
+        </div>
+        <div class="flex justify-between items-center text-base font-bold pt-2 border-t border-hairline mb-4">
+          <span>TOTAL ESTIMASI</span>
+          <span id="bag-subtotal-display">Rp 0</span>
+        </div>
+        <button id="confirm-order-btn" data-cursor="ORDER" class="w-full py-4 bg-cobalt text-gallery hover:bg-ink border border-hairline text-xs font-bold uppercase tracking-widest transition-colors">
+          PROSES CHECKOUT SIMULASI →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * 1. DATABASE KATALOG LIKA 2026 (BAHASA INDONESIA AKURAT & SESUAI FOTO)
+     * ========================================================================
+     */
+    const LIKA_PRODUCTS = [
+      {
+        sku: 'LK-26-JKT01',
+        title: 'LIKA Sculpted White Jacket',
+        category: 'OUTERWEAR',
+        fabric: '100% Nilon Ripstop Ringan Tahan Percikan Air',
+        priceIDR: 3450000,
+        sizes: ['A1', 'A2', 'A3'],
+        dimensions: {
+          A1: { shoulder: 52, chest: 62, sleeve: 63, length: 72 },
+          A2: { shoulder: 55, chest: 65, sleeve: 65, length: 75 },
+          A3: { shoulder: 58, chest: 68, sleeve: 67, length: 78 }
+        },
+        description: 'Jaket teknis berpotongan boxy oversized warna putih tulang dengan kerah tinggi pelindung angin, ritsleting dua arah tersembunyi, dan material nilon ripstop ringan tahan percikan air.',
+        imgPrimary: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85',
+        imgSecondary: 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        sku: 'LK-26-BAG02',
+        title: 'LIKA Modular Black Crossbody Bag',
+        category: 'BAGS',
+        fabric: '100% Nilon Balistik 1680D Tahan Air',
+        priceIDR: 2150000,
+        sizes: ['A1'],
+        dimensions: {
+          A1: { shoulder: 34, chest: 24, sleeve: 11, length: 24 }
+        },
+        description: 'Tas selempang modular hitam pekat berbahan nilon balistik 1680D tahan air dengan tali bahu lebar yang dapat disesuaikan, kompartemen ritsleting kedap air, dan tag tenun biru khas LIKA.',
+        imgPrimary: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85',
+        imgSecondary: 'https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        sku: 'LK-26-KNT03',
+        title: 'LIKA Deconstructed Ribbed Knit',
+        category: 'TOPS',
+        fabric: '85% Katun Organik, 15% Wol Merino Berbobot Berat',
+        priceIDR: 2290000,
+        sizes: ['A1', 'A2', 'A3'],
+        dimensions: {
+          A1: { shoulder: 56, chest: 63, sleeve: 60, length: 69 },
+          A2: { shoulder: 59, chest: 66, sleeve: 62, length: 72 },
+          A3: { shoulder: 62, chest: 69, sleeve: 64, length: 75 }
+        },
+        description: 'Sweater rajut katun-wol berbobot berat dengan jahitan bahu turun (drop-shoulder), detail kelim asimetris di bagian manset, serta aksen jahitan zig-zag biru di punggung.',
+        imgPrimary: 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85',
+        imgSecondary: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        sku: 'LK-26-PNT04',
+        title: 'LIKA Wide Pleated Cargo Trousers',
+        category: 'BOTTOMS',
+        fabric: '70% Katun Twill Struktur Tinggi, 30% Nilon',
+        priceIDR: 2490000,
+        sizes: ['A1', 'A2', 'A3'],
+        dimensions: {
+          A1: { shoulder: 39, chest: 56, sleeve: 34, length: 105 },
+          A2: { shoulder: 41, chest: 59, sleeve: 35, length: 108 },
+          A3: { shoulder: 43, chest: 62, sleeve: 36, length: 111 }
+        },
+        description: 'Celana panjang berpotongan lebar dengan lipatan depan ganda, saku kargo tiga dimensi di sisi paha, dan tali serut tersembunyi pada bagian ujung pergelangan kaki.',
+        imgPrimary: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=900&q=85',
+        imgSecondary: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        sku: 'LK-26-CAP05',
+        title: 'LIKA Raw-Edge Six-Panel Cap',
+        category: 'BAGS',
+        fabric: '100% Katun Twill Tebal Washed',
+        priceIDR: 890000,
+        sizes: ['A1'],
+        dimensions: {
+          A1: { shoulder: 19, chest: 58, sleeve: 7, length: 16 }
+        },
+        description: 'Topi enam panel berbahan katun twill tebal dengan detail tepi visor unfinished, bordir logo LIKA minimalis di bagian depan, dan pengait logam di belakang.',
+        imgPrimary: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85',
+        imgSecondary: 'https://images.unsplash.com/photo-1521369909029-2afed882baee?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        sku: 'LK-26-HDY06',
+        title: 'LIKA Heavyweight Boxy Hoodie',
+        category: 'TOPS',
+        fabric: '100% Katun Fleece Heavyweight 480gsm',
+        priceIDR: 2390000,
+        sizes: ['A1', 'A2', 'A3'],
+        dimensions: {
+          A1: { shoulder: 57, chest: 64, sleeve: 61, length: 70 },
+          A2: { shoulder: 60, chest: 67, sleeve: 63, length: 73 },
+          A3: { shoulder: 63, chest: 70, sleeve: 65, length: 76 }
+        },
+        description: 'Hoodie berbahan katun fleece 480gsm dengan tudung ganda berstruktur kokoh, potongan bahu jatuh, dan label tenun autentikasi LIKA di bagian bawah.',
+        imgPrimary: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85',
+        imgSecondary: 'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=900&q=85'
+      }
+    ];
+
+    /**
+     * Fallback SVG arsitektural 1px yang aman untuk atribut HTML tanpa memecah tanda kutip
+     */
+    function buildArchitecturalFallback(sku) {
+      const cleanSku = String(sku || 'LIKA-2026').replace(/[^A-Z0-9-]/gi, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000"><rect width="800" height="1000" fill="#EAEAE6"/><rect x="32" y="32" width="736" height="936" fill="none" stroke="#141414" stroke-width="2"/><line x1="32" y1="32" x2="768" y2="968" stroke="#141414" stroke-width="1"/><line x1="768" y1="32" x2="32" y2="968" stroke="#141414" stroke-width="1"/><rect x="310" y="476" width="180" height="36" fill="#001AFF"/><text x="400" y="499" font-family="monospace" font-size="15" font-weight="bold" fill="#F7F7F5" text-anchor="middle">${cleanSku}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    /**
+     * Handler aman saat gambar gagal dimuat
+     */
+    window.handleImageFallback = function(imgEl, sku) {
+      imgEl.onerror = null;
+      imgEl.src = buildArchitecturalFallback(sku);
+    };
+
+    /**
+     * State global aplikasi LIKA 2026
+     */
+    const state = {
+      currency: 'IDR',
+      filter: 'ALL',
+      searchQuery: '',
+      viewMode: 'GRID',
+      xrayMode: false,
+      activeModalProduct: null,
+      activeModalSize: 'A2',
+      bag: [
+        { sku: 'LK-26-JKT01', size: 'A2', qty: 1 }
+      ]
+    };
+
+    /**
+     * Format harga dinamis (IDR Rp / KRW ₩)
+     */
+    function formatPrice(idrAmount) {
+      if (state.currency === 'KRW') {
+        const krw = Math.round(idrAmount / 11.5);
+        return '₩ ' + krw.toLocaleString('en-US');
+      }
+      return 'Rp ' + idrAmount.toLocaleString('id-ID');
+    }
+
+    /**
+     * Notifikasi toast non-blokir (menggantikan alert)
+     */
+    function showToast(message, isAccent = false) {
+      const container = document.getElementById('toast-bar');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-2.5 border border-hairline font-mono text-[11px] uppercase tracking-wider transition-opacity duration-300 ${
+        isAccent ? 'bg-cobalt text-gallery font-bold' : 'bg-ink text-gallery'
+      }`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    /**
+     * ========================================================================
+     * 2. RENDER KATALOG (EDITORIAL GRID & TECHNICAL INDEX)
+     * ========================================================================
+     */
+    function getFilteredProducts() {
+      return LIKA_PRODUCTS.filter((item) => {
+        const matchesCat = state.filter === 'ALL' || item.category === state.filter;
+        const q = state.searchQuery.trim().toLowerCase();
+        const matchesQuery =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.sku.toLowerCase().includes(q) ||
+          item.description.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+    }
+
+    function renderCatalog() {
+      const gridContainer = document.getElementById('editorial-grid-container');
+      const indexRows = document.getElementById('technical-index-rows');
+      if (!gridContainer || !indexRows) return;
+
+      const items = getFilteredProducts();
+
+      if (items.length === 0) {
+        const emptyHtml = `
+          <div class="col-span-full bg-gallery p-12 text-center font-mono text-xs uppercase">
+            <div class="text-cobalt font-bold mb-2">[00 HASIL DITEMUKAN]</div>
+            <div>TIDAK ADA PRODUK LIKA YANG COCOK DENGAN FILTER / PENCARIAN ANDA.</div>
+          </div>
+        `;
+        gridContainer.innerHTML = emptyHtml;
+        indexRows.innerHTML = emptyHtml;
+        return;
+      }
+
+      // Render Mode [01]: Editorial Grid
+      gridContainer.innerHTML = items
+        .map((item) => {
+          return `
+            <article data-cursor="VIEW" onclick="openSpecModal('${item.sku}')" class="garment-card bg-gallery p-5 sm:p-6 flex flex-col justify-between hover:bg-concrete/40 transition-colors cursor-pointer">
+              <div>
+                <div class="flex justify-between items-center font-mono text-[11px] pb-2.5 border-b border-hairline">
+                  <span class="font-bold text-cobalt">${item.sku}</span>
+                  <span class="uppercase text-neutral-600">[${item.category}]</span>
+                </div>
+
+                <div class="relative aspect-[4/5] w-full bg-concrete border border-hairline overflow-hidden my-4">
+                  <img
+                    src="${item.imgPrimary}"
+                    alt="${item.title}"
+                    loading="lazy"
+                    onerror="handleImageFallback(this, '${item.sku}')"
+                    class="w-full h-full object-cover"
+                  />
+                  <img
+                    src="${item.imgSecondary}"
+                    alt="${item.title} — Detail"
+                    loading="lazy"
+                    onerror="handleImageFallback(this, '${item.sku}')"
+                    class="garment-secondary-img absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div class="absolute bottom-2.5 left-2.5 bg-gallery border border-hairline px-2 py-0.5 font-mono text-[10px] font-bold uppercase">
+                    SIZE: ${item.sizes.join(' / ')}
+                  </div>
+                </div>
+
+                <h3 class="font-display font-bold text-base sm:text-lg uppercase tracking-[-0.02em] leading-snug">
+                  ${item.title}
+                </h3>
+                <p class="font-sans text-xs text-neutral-700 leading-relaxed mt-2 mb-5 line-clamp-2">
+                  ${item.description}
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-hairline flex items-center justify-between font-mono text-xs">
+                <span class="font-bold">${formatPrice(item.priceIDR)}</span>
+                <span class="px-2.5 py-1 border border-hairline bg-gallery font-bold text-[11px] uppercase">
+                  + DETAIL →
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      // Render Mode [02]: Technical Index Table
+      indexRows.innerHTML = items
+        .map((item, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          return `
+            <div
+              data-cursor="INSPECT"
+              onclick="openSpecModal('${item.sku}')"
+              onmouseenter="activateSpringPreview('${item.imgPrimary}', '${item.sku}')"
+              onmouseleave="deactivateSpringPreview()"
+              class="grid grid-cols-1 md:grid-cols-12 items-center hover:bg-cobalt hover:text-gallery transition-colors font-mono text-xs cursor-pointer"
+            >
+              <div class="hidden md:block md:col-span-1 px-4 py-4 border-r border-hairline">${num}</div>
+              <div class="md:col-span-2 px-4 py-2 md:py-4 md:border-r border-hairline font-bold">${item.sku}</div>
+              <div class="md:col-span-4 px-4 py-1 md:py-4 md:border-r border-hairline font-display font-bold text-sm uppercase">${item.title}</div>
+              <div class="md:col-span-2 px-4 py-1 md:py-4 md:border-r border-hairline">[${item.category}]</div>
+              <div class="md:col-span-1 px-4 py-1 md:py-4 md:border-r border-hairline">${item.sizes.join('/')}</div>
+              <div class="md:col-span-2 px-4 py-2 md:py-4 md:text-right font-bold">${formatPrice(item.priceIDR)}</div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * ========================================================================
+     * 3. MODAL DETAIL PRODUK & PILIHAN UKURAN UNISEX (A1 / A2 / A3)
+     * ========================================================================
+     */
+    let currentModalAngle = 1;
+
+    window.openSpecModal = function(sku) {
+      const product = LIKA_PRODUCTS.find((p) => p.sku === sku);
+      if (!product) return;
+
+      state.activeModalProduct = product;
+      state.activeModalSize = product.sizes.includes('A2') ? 'A2' : product.sizes[0];
+      currentModalAngle = 1;
+
+      document.getElementById('modal-sku').textContent = product.sku;
+      document.getElementById('modal-category').textContent = `[${product.category}]`;
+      document.getElementById('modal-title').textContent = product.title;
+      document.getElementById('modal-price').textContent = formatPrice(product.priceIDR);
+      document.getElementById('modal-notes').textContent = product.description;
+      document.getElementById('modal-fabric').textContent = product.fabric;
+
+      updateModalImageAngle(1);
+      renderModalSizeTable();
+
+      const modal = document.getElementById('spec-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    function closeSpecModal() {
+      const modal = document.getElementById('spec-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateModalImageAngle(angle) {
+      const product = state.activeModalProduct;
+      if (!product) return;
+      currentModalAngle = angle;
+
+      const imgEl = document.getElementById('modal-garment-img');
+      const tagEl = document.getElementById('modal-angle-tag');
+      const btn1 = document.getElementById('modal-angle-1');
+      const btn2 = document.getElementById('modal-angle-2');
+
+      imgEl.onerror = function() {
+        handleImageFallback(this, product.sku);
+      };
+
+      if (angle === 1) {
+        imgEl.src = product.imgPrimary;
+        tagEl.textContent = 'FOTO 01 // TAMPILAN UTAMA';
+        btn1.className = 'py-3 border-r border-hairline bg-ink text-gallery font-bold uppercase';
+        btn2.className = 'py-3 bg-gallery text-ink hover:bg-concrete font-bold uppercase';
+      } else {
+        imgEl.src = product.imgSecondary;
+        tagEl.textContent = 'FOTO 02 // DETAIL PRODUK';
+        btn1.className = 'py-3 border-r border-hairline bg-gallery text-ink hover:bg-concrete font-bold uppercase';
+        btn2.className = 'py-3 bg-ink text-gallery font-bold uppercase';
+      }
+    }
+
+    function renderModalSizeTable() {
+      const product = state.activeModalProduct;
+      if (!product) return;
+
+      const rowsContainer = document.getElementById('modal-size-rows');
+      const sizeLabel = document.getElementById('modal-selected-size-label');
+      sizeLabel.textContent = state.activeModalSize;
+
+      rowsContainer.innerHTML = product.sizes
+        .map((sz) => {
+          const dim = product.dimensions[sz];
+          const isSelected = state.activeModalSize === sz;
+          return `
+            <button
+              type="button"
+              onclick="selectModalSize('${sz}')"
+              class="w-full grid grid-cols-5 text-center py-2.5 transition-colors ${
+                isSelected ? 'bg-cobalt text-gallery font-bold' : 'bg-gallery text-ink hover:bg-concrete'
+              }"
+            >
+              <div>${sz}</div>
+              <div>${dim.shoulder}</div>
+              <div>${dim.chest}</div>
+              <div>${dim.sleeve}</div>
+              <div>${dim.length}</div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    window.selectModalSize = function(size) {
+      state.activeModalSize = size;
+      renderModalSizeTable();
+    };
+
+    /**
+     * ========================================================================
+     * 4. SHOPPING BAG DRAWER INTERAKTIF
+     * ========================================================================
+     */
+    function addToBag(sku, size) {
+      const existing = state.bag.find((item) => item.sku === sku && item.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ sku, size, qty: 1 });
+      }
+      renderBag();
+      showToast(`[+01] ${sku} (${size}) DITAMBAHKAN KE BAG`, true);
+    }
+
+    window.updateBagQty = function(index, delta) {
+      if (!state.bag[index]) return;
+      state.bag[index].qty += delta;
+      if (state.bag[index].qty <= 0) {
+        state.bag.splice(index, 1);
+      }
+      renderBag();
+    };
+
+    function renderBag() {
+      const listEl = document.getElementById('bag-items-list');
+      const headerCount = document.getElementById('header-bag-count');
+      const drawerCount = document.getElementById('drawer-item-count');
+      const subtotalEl = document.getElementById('bag-subtotal-display');
+      if (!listEl) return;
+
+      const totalQty = state.bag.reduce((acc, item) => acc + item.qty, 0);
+      if (headerCount) headerCount.textContent = totalQty;
+      if (drawerCount) drawerCount.textContent = totalQty;
+
+      if (state.bag.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center font-mono text-xs text-neutral-500 uppercase">
+            KERANJANG BELANJA LIKA MASIH KOSONG.
+          </div>
+        `;
+        if (subtotalEl) subtotalEl.textContent = formatPrice(0);
+        return;
+      }
+
+      let subtotalIDR = 0;
+
+      listEl.innerHTML = state.bag
+        .map((entry, idx) => {
+          const prod = LIKA_PRODUCTS.find((p) => p.sku === entry.sku);
+          if (!prod) return '';
+          const lineTotal = prod.priceIDR * entry.qty;
+          subtotalIDR += lineTotal;
+
+          return `
+            <div class="p-4 flex gap-4 bg-gallery">
+              <img
+                src="${prod.imgPrimary}"
+                alt="${prod.title}"
+                onerror="handleImageFallback(this, '${prod.sku}')"
+                class="w-20 h-24 object-cover border border-hairline bg-concrete shrink-0"
+              />
+              <div class="flex-1 flex flex-col justify-between font-mono text-xs">
+                <div>
+                  <div class="flex justify-between items-start gap-2">
+                    <span class="text-[10px] text-cobalt font-bold">${prod.sku}</span>
+                    <span class="text-[10px] bg-concrete border border-hairline px-1.5 py-0.5 font-bold">SIZE ${entry.size}</span>
+                  </div>
+                  <div class="font-display font-bold text-xs uppercase mt-1 leading-snug">${prod.title}</div>
+                </div>
+
+                <div class="flex justify-between items-center mt-3 pt-2 border-t border-hairline">
+                  <div class="flex items-center border border-hairline">
+                    <button onclick="updateBagQty(${idx}, -1)" class="px-2 py-0.5 hover:bg-concrete font-bold">-</button>
+                    <span class="px-2.5 py-0.5 border-x border-hairline">${entry.qty}</span>
+                    <button onclick="updateBagQty(${idx}, 1)" class="px-2 py-0.5 hover:bg-concrete font-bold">+</button>
+                  </div>
+                  <span class="font-bold">${formatPrice(lineTotal)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      if (subtotalEl) subtotalEl.textContent = formatPrice(subtotalIDR);
+    }
+
+    function openBagDrawer() {
+      const overlay = document.getElementById('bag-drawer-overlay');
+      const panel = document.getElementById('bag-drawer-panel');
+      if (!overlay || !panel) return;
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeBagDrawer() {
+      const overlay = document.getElementById('bag-drawer-overlay');
+      const panel = document.getElementById('bag-drawer-panel');
+      if (!overlay || !panel) return;
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+      }, 450);
+    }
+
+    /**
+     * ========================================================================
+     * 5. DIRECT HTML DOWNLOAD ENGINE (EKSPOR FILE MANDIRI .HTML)
+     * ========================================================================
+     */
+    function downloadCompleteHtmlFile() {
+      try {
+        const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = 'lika-archive-2026.html';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        showToast('[FILE LIKA-ARCHIVE-2026.HTML BERHASIL DIUNDUH]', true);
+      } catch (err) {
+        showToast('GAGAL MENGUNDUH FILE — GUNAKAN TOMBOL EXPORT DI EDITOR');
+      }
+    }
+
+    /**
+     * ========================================================================
+     * 6. CUSTOM CROSSHAIR CURSOR & SPRING PREVIEW PHYSICS
+     * ========================================================================
+     */
+    const springState = {
+      active: false,
+      targetX: 0,
+      targetY: 0,
+      currentX: 0,
+      currentY: 0
+    };
+
+    function initCursorAndSpringPhysics() {
+      const cursorEl = document.getElementById('editorial-cursor');
+      const cursorText = document.getElementById('cursor-text');
+      const headerCoords = document.getElementById('header-cursor-coords');
+      const footerCoords = document.getElementById('footer-cursor-coords');
+      const springPreview = document.getElementById('index-spring-preview');
+
+      const isDesktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (isDesktopPointer && cursorEl) {
+        document.body.classList.add('has-custom-cursor');
+      }
+
+      let mouseX = -100;
+      let mouseY = -100;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+
+        springState.targetX = mouseX + 24;
+        springState.targetY = Math.min(window.innerHeight - 320, Math.max(16, mouseY - 140));
+
+        const padX = String(Math.round(mouseX)).padStart(4, '0');
+        const padY = String(Math.round(mouseY)).padStart(4, '0');
+        if (headerCoords) headerCoords.textContent = `CURSOR X: ${padX} / Y: ${padY}`;
+        if (footerCoords) footerCoords.textContent = `X: ${padX} / Y: ${padY}`;
+
+        if (isDesktopPointer && cursorEl) {
+          cursorEl.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+          const target = e.target.closest('[data-cursor]');
+          if (target) {
+            const label = target.getAttribute('data-cursor');
+            cursorEl.classList.remove('state-crosshair');
+            cursorEl.classList.add('state-label');
+            if (cursorText) {
+              cursorText.textContent = `[${label}]`;
+              cursorText.classList.remove('hidden');
+            }
+          } else {
+            cursorEl.classList.add('state-crosshair');
+            cursorEl.classList.remove('state-label');
+            if (cursorText) cursorText.classList.add('hidden');
+          }
+        }
+      });
+
+      function animateSpring() {
+        if (springState.active && springPreview) {
+          springState.currentX += (springState.targetX - springState.currentX) * 0.16;
+          springState.currentY += (springState.targetY - springState.currentY) * 0.16;
+          springPreview.style.transform = `translate3d(${springState.currentX.toFixed(1)}px, ${springState.currentY.toFixed(1)}px, 0)`;
+        }
+        requestAnimationFrame(animateSpring);
+      }
+      requestAnimationFrame(animateSpring);
+    }
+
+    window.activateSpringPreview = function(imgUrl, sku) {
+      const springPreview = document.getElementById('index-spring-preview');
+      const springImg = document.getElementById('spring-preview-img');
+      const springSku = document.getElementById('spring-preview-sku');
+      if (!springPreview || !springImg) return;
+
+      springImg.onerror = function() {
+        handleImageFallback(this, sku);
+      };
+      springImg.src = imgUrl;
+      if (springSku) springSku.textContent = sku;
+
+      springState.active = true;
+      springPreview.classList.add('is-active');
+    };
+
+    window.deactivateSpringPreview = function() {
+      const springPreview = document.getElementById('index-spring-preview');
+      springState.active = false;
+      if (springPreview) springPreview.classList.remove('is-active');
+    };
+
+    /**
+     * ========================================================================
+     * 7. PRELOADER, BLUEMARK 3D TILT & EVENT LISTENERS
+     * ========================================================================
+     */
+    function runPreloader() {
+      const preloader = document.getElementById('mechanical-preloader');
+      const counter = document.getElementById('preloader-counter');
+      const fill = document.getElementById('preloader-fill');
+      if (!preloader) return;
+
+      let progress = 0;
+      const timer = setInterval(() => {
+        progress += Math.floor(Math.random() * 18) + 12;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(timer);
+          if (counter) counter.textContent = '100%';
+          if (fill) fill.style.width = '100%';
+
+          setTimeout(() => {
+            preloader.style.transform = 'translateY(-100%)';
+            setTimeout(() => preloader.remove(), 750);
+          }, 220);
+        } else {
+          if (counter) counter.textContent = String(progress).padStart(3, '0') + '%';
+          if (fill) fill.style.width = progress + '%';
+        }
+      }, 55);
+    }
+
+    function initRealtimeClock() {
+      const clockEl = document.getElementById('live-realtime-clock');
+      if (!clockEl) return;
+
+      function updateClock() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        clockEl.textContent = `WIB ${hh}:${mm}:${ss}`;
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    function initBluemarkLab() {
+      // 3D Tilt Woven Blue Label
+      const stage = document.getElementById('hangtag-stage');
+      const label = document.getElementById('woven-blue-label');
+      if (stage && label) {
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          const rotateY = relX * 28;
+          const rotateX = -relY * 28;
+          label.style.transform = `perspective(700px) rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          label.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // Sample Code Fill
+      const sampleBtn = document.getElementById('sample-serial-btn');
+      const serialInput = document.getElementById('serial-input');
+      if (sampleBtn && serialInput) {
+        sampleBtn.addEventListener('click', () => {
+          serialInput.value = 'LK-2609-BLUE';
+          serialInput.focus();
+        });
+      }
+
+      // Serial Scanner Form
+      const form = document.getElementById('bluemark-verify-form');
+      const scanLine = document.getElementById('bluemark-scan-line');
+      const outputBox = document.getElementById('serial-output-box');
+
+      if (form && serialInput && outputBox) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const code = serialInput.value.trim().toUpperCase();
+          if (!code) {
+            showToast('MASUKKAN KODE SERIAL TERLEBIH DAHULU');
+            return;
+          }
+
+          if (scanLine) scanLine.classList.remove('hidden');
+          outputBox.classList.remove('hidden');
+          outputBox.innerHTML = `<div class="text-cobalt font-bold">MEMINDAI LEDGER LIKA BLUEMARK [${code}]...</div>`;
+
+          setTimeout(() => {
+            if (scanLine) scanLine.classList.add('hidden');
+            const isValid = code === 'LK-2609-BLUE' || /^LK-26[A-Z0-9-]{4,}$/.test(code);
+            if (isValid) {
+              outputBox.innerHTML = `
+                <div class="flex justify-between items-center text-cobalt font-bold border-b border-hairline pb-2 mb-2">
+                  <span>[STATUS: PRODUK ASLI TERVERIFIKASI]</span>
+                  <span>LIKA® 2026</span>
+                </div>
+                <div class="space-y-1 text-ink">
+                  <div>KODE SERIAL : <strong>${code}</strong></div>
+                  <div>KOLEKSI     : LIKA ARCHIVE COLLECTION 2026</div>
+                  <div>SERTIFIKASI : BLUEMARK AUTHENTIC GARMENT SPECIMEN</div>
+                </div>
+              `;
+            } else {
+              outputBox.innerHTML = `
+                <div class="text-red-700 font-bold mb-1">[STATUS: KODE TIDAK TERDAFTAR]</div>
+                <div class="text-neutral-700">Kode "${code}" tidak ditemukan dalam arsip resmi LIKA 2026. Gunakan contoh kode <strong>LK-2609-BLUE</strong>.</div>
+              `;
+            }
+          }, 850);
+        });
+      }
+    }
+
+    function initInteractions() {
+      // Direct Download .HTML Button
+      const downloadBtn = document.getElementById('download-html-btn');
+      if (downloadBtn) {
+        downloadBtn.addEventListener('click', downloadCompleteHtmlFile);
+      }
+
+      // Category Filter Buttons (Header & Catalog Sub-bar)
+      document.querySelectorAll('.hdr-filter-btn, .sub-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter') || 'ALL';
+          state.filter = selectedFilter;
+
+          document.querySelectorAll('.hdr-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-filter') === selectedFilter;
+            b.classList.toggle('bg-cobalt', active);
+            b.classList.toggle('text-gallery', active);
+            b.classList.toggle('font-bold', active);
+          });
+
+          document.querySelectorAll('.sub-filter-btn').forEach((b) => {
+            const active = b.getAttribute('data-filter') === selectedFilter;
+            b.classList.toggle('bg-cobalt', active);
+            b.classList.toggle('text-gallery', active);
+            b.classList.toggle('font-bold', active);
+          });
+
+          renderCatalog();
+        });
+      });
+
+      // Live Search Input
+      const searchInput = document.getElementById('catalog-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderCatalog();
+        });
+      }
+
+      // View Mode Switcher (Editorial Grid vs Technical Index)
+      const gridBtn = document.getElementById('mode-grid-btn');
+      const indexBtn = document.getElementById('mode-index-btn');
+      const gridContainer = document.getElementById('editorial-grid-container');
+      const indexContainer = document.getElementById('technical-index-container');
+
+      if (gridBtn && indexBtn && gridContainer && indexContainer) {
+        gridBtn.addEventListener('click', () => {
+          state.viewMode = 'GRID';
+          gridContainer.classList.remove('hidden');
+          indexContainer.classList.add('hidden');
+          gridBtn.className = 'px-4 py-2.5 border border-hairline bg-ink text-gallery font-bold transition-colors';
+          indexBtn.className = 'px-4 py-2.5 border border-hairline bg-gallery text-ink hover:bg-concrete font-bold transition-colors';
+        });
+
+        indexBtn.addEventListener('click', () => {
+          state.viewMode = 'INDEX';
+          gridContainer.classList.add('hidden');
+          indexContainer.classList.remove('hidden');
+          indexBtn.className = 'px-4 py-2.5 border border-hairline bg-ink text-gallery font-bold transition-colors';
+          gridBtn.className = 'px-4 py-2.5 border border-hairline bg-gallery text-ink hover:bg-concrete font-bold transition-colors';
+        });
+      }
+
+      // Currency Switcher
+      const currencyBtn = document.getElementById('currency-toggle-btn');
+      if (currencyBtn) {
+        currencyBtn.addEventListener('click', () => {
+          state.currency = state.currency === 'IDR' ? 'KRW' : 'IDR';
+          currencyBtn.textContent = state.currency === 'IDR' ? '[IDR / KRW]' : '[KRW / IDR]';
+          renderCatalog();
+          renderBag();
+          if (state.activeModalProduct) {
+            document.getElementById('modal-price').textContent = formatPrice(state.activeModalProduct.priceIDR);
+          }
+          showToast(`MATA UANG DIUBAH KE ${state.currency}`);
+        });
+      }
+
+      // UI X-Ray Inspector Toggle
+      const xrayBtn = document.getElementById('xray-inspector-btn');
+      const xrayIndicator = document.getElementById('xray-indicator');
+      if (xrayBtn) {
+        xrayBtn.addEventListener('click', () => {
+          state.xrayMode = !state.xrayMode;
+          document.body.classList.toggle('ui-xray-active', state.xrayMode);
+          if (xrayIndicator) {
+            xrayIndicator.classList.toggle('bg-cobalt', state.xrayMode);
+            xrayIndicator.classList.toggle('bg-transparent', !state.xrayMode);
+          }
+          showToast(state.xrayMode ? 'MODE UI X-RAY: AKTIF' : 'MODE UI X-RAY: NONAKTIF', state.xrayMode);
+        });
+      }
+
+      // Lookbook Hotspot Pins
+      document.querySelectorAll('.lookbook-pin').forEach((pin) => {
+        const card = pin.querySelector('.pin-card');
+        const sku = pin.getAttribute('data-sku');
+
+        pin.addEventListener('mouseenter', () => {
+          if (card) {
+            card.classList.remove('opacity-0', 'pointer-events-none');
+            card.classList.add('opacity-100');
+          }
+        });
+
+        pin.addEventListener('mouseleave', () => {
+          if (card) {
+            card.classList.add('opacity-0', 'pointer-events-none');
+            card.classList.remove('opacity-100');
+          }
+        });
+
+        pin.addEventListener('click', () => {
+          if (sku) openSpecModal(sku);
+        });
+      });
+
+      // Modal Controls
+      const closeModalBtn = document.getElementById('close-spec-modal');
+      const specModal = document.getElementById('spec-modal');
+      const angle1Btn = document.getElementById('modal-angle-1');
+      const angle2Btn = document.getElementById('modal-angle-2');
+      const addBagBtn = document.getElementById('modal-add-bag-btn');
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeSpecModal);
+      if (specModal) {
+        specModal.addEventListener('click', (e) => {
+          if (e.target === specModal) closeSpecModal();
+        });
+      }
+      if (angle1Btn) angle1Btn.addEventListener('click', () => updateModalImageAngle(1));
+      if (angle2Btn) angle2Btn.addEventListener('click', () => updateModalImageAngle(2));
+      if (addBagBtn) {
+        addBagBtn.addEventListener('click', () => {
+          if (!state.activeModalProduct) return;
+          addToBag(state.activeModalProduct.sku, state.activeModalSize);
+          closeSpecModal();
+          openBagDrawer();
+        });
+      }
+
+      // Bag Drawer Controls
+      const openBagBtn = document.getElementById('open-bag-btn');
+      const closeBagBtn = document.getElementById('close-bag-btn');
+      const bagOverlay = document.getElementById('bag-drawer-overlay');
+      const confirmOrderBtn = document.getElementById('confirm-order-btn');
+
+      if (openBagBtn) openBagBtn.addEventListener('click', openBagDrawer);
+      if (closeBagBtn) closeBagBtn.addEventListener('click', closeBagDrawer);
+      if (bagOverlay) {
+        bagOverlay.addEventListener('click', (e) => {
+          if (e.target === bagOverlay) closeBagDrawer();
+        });
+      }
+      if (confirmOrderBtn) {
+        confirmOrderBtn.addEventListener('click', () => {
+          if (state.bag.length === 0) {
+            showToast('KERANJANG BELANJA KOSONG');
+            return;
+          }
+          showToast('SIMULASI PESANAN LIKA 2026 BERHASIL DIPROSES', true);
+          closeBagDrawer();
+        });
+      }
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      runPreloader();
+      initRealtimeClock();
+      initCursorAndSpringPhysics();
+      initBluemarkLab();
+      initInteractions();
+      renderCatalog();
+      renderBag();
+    });
+  </script>
+</body>
+</html>
